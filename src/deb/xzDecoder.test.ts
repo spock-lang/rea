@@ -455,3 +455,15 @@ it("refuses an oversized LZMA2 dictionary in a later block of a multi-block xz s
   });
   expect(decodeCalls()).toBe(0);
 });
+
+it("refuses concatenated spoofed-index xz streams whose combined scanned uncompressed size exceeds the limit before invoking the native decoder", async () => {
+  const part = withSpoofedIndexUncompressedSize(
+    compressXz(Buffer.alloc(100 * 1024, 0x41)),
+    16,
+  );
+  const concatenated = Buffer.concat([part, part]);
+  const decodeCalls = trackNativeDecodes();
+  const decoded = await decodeXz(concatenated, 128 * 1024);
+  expect(decoded).toEqual({ ok: false, error: { kind: "too_large" } });
+  expect(decodeCalls()).toBe(0);
+});
