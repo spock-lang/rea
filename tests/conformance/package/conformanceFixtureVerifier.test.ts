@@ -20,7 +20,6 @@ import { awaitAcknowledgement } from "../../fixtures/lifecycleAcknowledgement.js
 import { runningTestDeadline } from "../../support/runningTestDeadline.js";
 import { sha256 } from "../../support/sha256.js";
 import { waitFor } from "../../support/testWait.js";
-import { removeTestWorkspace } from "../../support/workspace/workspaceFixture.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
 
 const verifier = fileURLToPath(
