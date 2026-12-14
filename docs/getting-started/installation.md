@@ -1812,13 +1812,9 @@ No separate save/restore tool or runtime analysis-setting update is required;
 enabling checkpoint mode requires the startup environment and an MCP restart.
 
 Storage is separated by target SHA-256 and analysis-profile identity, including
-the supported Ghidra version and the content digest of a staged sibling dSYM
-when present. That companion digest also binds saved analysis snapshots, so
-adding or changing a dSYM starts a separate analysis and checkpoint instead of
-replaying results produced without its symbols. Identical executable bytes at
-another path can reuse the Program. Only REA-owned Programs are checkpointed.
-Caller-selected existing projects retain their separate read-only workflow
-below.
+the supported Ghidra version. Identical executable bytes at another path can
+reuse the Program. Only REA-owned Programs are checkpointed. Caller-selected
+existing projects retain their separate read-only workflow below.
 
 Several sessions and parallel CLI commands can use one checkpointed target at
 the same time. Each restores the packed Program into its own private project,
@@ -2332,7 +2328,7 @@ terminal, use the package runner at the version the plugin pins:
 <!-- x-release-please-start-version -->
 
 ```bash
-npx -y rea-agents@7.0.0 doctor --provider ghidra --json
+npx -y rea-agents@7.1.0 doctor --provider ghidra --json
 ```
 
 <!-- x-release-please-end -->
@@ -2365,7 +2361,7 @@ therefore runs the published package instead of a local build:
   "mcpServers": {
     "rea": {
       "command": "npx",
-      "args": ["-y", "rea-agents@7.0.0", "mcp"]
+      "args": ["-y", "rea-agents@7.1.0", "mcp"]
     }
   }
 }
