@@ -235,6 +235,7 @@ const inspectXzStreams = (
     return err({ kind: xzFooterPresent(bytes) ? "malformed" : "truncated" });
 
   let totalUncompressed = 0;
+  let scannedUncompressed = 0;
   let maxDictionaryBytes = 0;
 
   while (streamEnd > 0) {
@@ -332,7 +333,6 @@ const inspectXzStreams = (
     // so a forged index record cannot span two blocks and hide the second.
     let blockOffset = streamHeaderStart + XZ_HEADER_SIZE;
     let recordCursor = records.next;
-    let scannedUncompressed = 0;
     for (let n = 0; n < records.value; n++) {
       const unpadded = readMbInt(index, recordCursor, indexBodyEnd);
       if (unpadded === null) return err({ kind: "malformed" });
